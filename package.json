@@ -1,0 +1,323 @@
+{
+  "name": "zovo-eslint-tsconfig-viewer",
+  "displayName": "TSConfig & ESLint Inspector",
+  "description": "Inspect tsconfig.json, tsconfig.*.json, jsconfig.json, .eslintrc.json and .eslintrc files in VS Code offline: compilerOptions, extends, paths, rules and plugins explorer, strictness scorecard and static findings without running tsc or eslint.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/eslint-tsconfig-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/eslint-tsconfig-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/eslint-tsconfig-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "tsconfig",
+    "eslint",
+    "eslintrc",
+    "typescript",
+    "jsconfig",
+    "compilerOptions",
+    "strictness",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-tslintview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-tslintview.viewer",
+        "displayName": "TSConfig & ESLint Inspector",
+        "selector": [
+          {
+            "filenamePattern": "tsconfig.json"
+          },
+          {
+            "filenamePattern": "tsconfig.*.json"
+          },
+          {
+            "filenamePattern": ".eslintrc.json"
+          },
+          {
+            "filenamePattern": ".eslintrc"
+          },
+          {
+            "filenamePattern": "jsconfig.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoTslintview.openWith",
+        "title": "Open in TSConfig & ESLint Inspector",
+        "category": "TSConfig & ESLint Inspector",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "zovoTslintview.openSample",
+        "title": "Open the Sample TSConfig File",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.openWalkthrough",
+        "title": "Get Started",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.auditStrictness",
+        "title": "Audit TSConfig and ESLint strictness (Pro, 1 free try)",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.diffConfigs",
+        "title": "Compare two TSConfig or ESLint files (Pro, 1 free try)",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.exportRulesDoc",
+        "title": "Export options and rules inventory (Pro, 1 free try)",
+        "category": "TSConfig & ESLint Inspector"
+      },
+      {
+        "command": "zovoTslintview.zovoPro.auditStrictness",
+        "title": "Zovo Pro: Audit TSConfig and ESLint strictness"
+      },
+      {
+        "command": "zovoTslintview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two TSConfig or ESLint files"
+      },
+      {
+        "command": "zovoTslintview.zovoPro.exportRulesDoc",
+        "title": "Zovo Pro: Export options and rules inventory"
+      },
+      {
+        "command": "zovoTslintview.zovoTitle.auditStrictness",
+        "title": "Zovo Pro: Audit TSConfig and ESLint strictness"
+      },
+      {
+        "command": "zovoTslintview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two TSConfig or ESLint files"
+      },
+      {
+        "command": "zovoTslintview.zovoTitle.exportRulesDoc",
+        "title": "Zovo Pro: Export options and rules inventory"
+      },
+      {
+        "command": "zovoTslintview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTslintview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoTslintview.zovoTitle.auditStrictness",
+          "when": "activeCustomEditorId == 'zovo-tslintview.viewer' && config.zovoTslintview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTslintview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-tslintview.viewer' && config.zovoTslintview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTslintview.zovoTitle.exportRulesDoc",
+          "when": "activeCustomEditorId == 'zovo-tslintview.viewer' && config.zovoTslintview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoTslintview.openWith",
+          "when": "resourceFilename =~ /^(tsconfig(\\..+)?\\.json|jsconfig\\.json|\\.eslintrc(\\.json)?)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.auditStrictness",
+          "when": "resourceFilename =~ /^(tsconfig(\\..+)?\\.json|jsconfig\\.json|\\.eslintrc(\\.json)?)$/i && !explorerResourceIsFolder && config.zovoTslintview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(tsconfig(\\..+)?\\.json|jsconfig\\.json|\\.eslintrc(\\.json)?)$/i && !explorerResourceIsFolder && config.zovoTslintview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.exportRulesDoc",
+          "when": "resourceFilename =~ /^(tsconfig(\\..+)?\\.json|jsconfig\\.json|\\.eslintrc(\\.json)?)$/i && !explorerResourceIsFolder && config.zovoTslintview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoTslintview.auditStrictness",
+          "when": "config.zovoTslintview.showProTools"
+        },
+        {
+          "command": "zovoTslintview.diffConfigs",
+          "when": "config.zovoTslintview.showProTools"
+        },
+        {
+          "command": "zovoTslintview.exportRulesDoc",
+          "when": "config.zovoTslintview.showProTools"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.auditStrictness",
+          "when": "false"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoTslintview.zovoPro.exportRulesDoc",
+          "when": "false"
+        },
+        {
+          "command": "zovoTslintview.zovoTitle.auditStrictness",
+          "when": "false"
+        },
+        {
+          "command": "zovoTslintview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoTslintview.zovoTitle.exportRulesDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TSConfig & ESLint Inspector",
+      "properties": {
+        "zovoTslintview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in TSConfig & ESLint Inspector."
+        },
+        "zovoTslintview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Options and rules shown on one page."
+        },
+        "zovoTslintview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (strictness audit, config diff and options/rules inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoTslintview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 TSConfig or ESLint files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoTslintview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.tslintview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoTslintview.start",
+        "title": "Get started with TSConfig & ESLint Inspector",
+        "description": "Inspect tsconfig.json, tsconfig.*.json, jsconfig.json, .eslintrc.json and .eslintrc files in VS Code offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a TSConfig or ESLint config file",
+            "description": "Click any tsconfig.json, tsconfig.*.json, jsconfig.json, .eslintrc.json or .eslintrc file in the Explorer, or run Open in TSConfig & ESLint Inspector.\n[Open the sample TSConfig file](command:zovoTslintview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A tsconfig.json file open in the inspector showing compilerOptions, extends, path aliases, strictness scorecard and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoTslintview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
